@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaishnavi Rathod • Product Builder & AI Enthusiast</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --royal-blue: #4a5d3f;
+            --cream: #fffef2;
+            --off-white: #f8f7ed;
+            --sketch-black: #1a1a1a;
+            --sketch-gray: #6b6b6b;
+            --accent-green: #6b8e5f;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: var(--royal-blue);
+            color: var(--cream);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="rgba(255,255,255,0.3)" stroke="%23fffef2" stroke-width="2"/></svg>') 10 10, auto;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 21, 255, 0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--cream);
+            border-radius: 10px;
+        }
+
+        /* Grain Texture Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.05"/></svg>');
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.6;
+        }
+
+        /* Opening Screen */
+        .opening-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--royal-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s, transform 1s;
+        }
+
+        .opening-screen.hidden {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .art-folio-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(60px, 12vw, 180px);
+            color: var(--cream);
+            position: relative;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: floatTitle 3s ease-in-out infinite;
+        }
+
+        .art-folio-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(18px, 3vw, 32px);
+            color: var(--cream);
+            opacity: 0.9;
+            font-style: italic;
+            margin-bottom: 60px;
+            animation: fadeIn 2s;
+        }
+
+        .enter-button {
+            padding: 20px 60px;
+            background: transparent;
+            border: 2px solid var(--cream);
+            color: var(--cream);
+            font-family: 'Crimson Text', serif;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--cream);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .enter-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .enter-button:hover {
+            color: var(--royal-blue);
+        }
+
+        .enter-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes floatTitle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 0.9; transform: translateY(0); }
+        }
+
+        /* Sketch Elements */
+        .sketch-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sketch-element {
+            position: absolute;
+            opacity: 0.15;
+            stroke: var(--cream);
+            fill: none;
+            stroke-width: 2;
+            animation: sketchFloat 20s ease-in-out infinite;
+        }
+
+        .sketch-circle {
+            top: 10%;
+            right: 15%;
+            animation-delay: 0s;
+        }
+
+        .sketch-star {
+            top: 30%;
+            left: 10%;
+            animation-delay: -5s;
+        }
+
+        .sketch-arrow {
+            bottom: 20%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+
+        .sketch-scribble {
+            top: 60%;
+            left: 5%;
+            animation-delay: -15s;
+        }
+
+        @keyframes sketchFloat {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(30px, -40px) rotate(5deg);
+            }
+            50% {
+                transform: translate(-20px, 30px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(40px, 20px) rotate(3deg);
+            }
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            padding-top: 100vh;
+        }
+
+        /* Chapter Headers */
+        .chapter {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .chapter-number {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            font-family: 'Italiana', serif;
+            font-size: 24px;
+            opacity: 0.5;
+            letter-spacing: 4px;
+        }
+
+        .chapter-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(60px, 10vw, 160px);
+            text-align: center;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .chapter-title .highlight {
+            position: relative;
+            display: inline-block;
+        }
+
+        .chapter-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: -10px;
+            right: -10px;
+            height: 20px;
+            background: var(--cream);
+            opacity: 0.2;
+            transform: skewY(-2deg);
+        }
+
+        .chapter-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 3vw, 36px);
+            text-align: center;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Story Section */
+        .story-section {
+            background: var(--cream);
+            color: var(--sketch-black);
+            padding: 150px 40px;
+            position: relative;
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-intro {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 56px);
+            font-style: italic;
+            line-height: 1.4;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 100px;
+        }
+
+        .story-card {
+            position: relative;
+            padding: 60px 40px;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+
+        .story-card:nth-child(even) {
+            transform: rotate(2deg);
+            margin-top: 60px;
+        }
+
+        .story-card:hover {
+            transform: rotate(0deg) scale(1.02);
+            z-index: 10;
+        }
+
+        .story-card-label {
+            font-family: 'Italiana', serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--royal-blue);
+            margin-bottom: 20px;
+        }
+
+        .story-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .story-card-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--sketch-gray);
+        }
+
+        /* Crayon Doodles */
+        .crayon-doodle {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .doodle-circle {
+            width: 100px;
+            height: 100px;
+            border: 4px dashed var(--royal-blue);
+            border-radius: 50%;
+            top: -30px;
+            right: -30px;
+            animation: doodleRotate 10s linear infinite;
+        }
+
+        .doodle-star {
+            width: 80px;
+            height: 80px;
+            bottom: -20px;
+            left: -20px;
+        }
+
+        @keyframes doodleRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Work Experience Timeline */
+        .timeline-section {
+            background: var(--off-white);
+            color: var(--sketch-black);
+            padding: 150px 40px;
+            position: relative;
+        }
+
+        .timeline-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(50px, 8vw, 120px);
+            text-align: center;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 100px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--royal-blue);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 100px;
+            padding-left: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -80px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--royal-blue);
+            border-radius: 50%;
+            border: 4px solid var(--off-white);
+        }
+
+        .timeline-date {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            color: var(--royal-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .timeline-company {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .timeline-role {
+            font-size: 20px;
+            font-style: italic;
+            color: var(--sketch-gray);
+            margin-bottom: 20px;
+        }
+
+        .timeline-impact {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 3px solid var(--royal-blue);
+            font-style: italic;
+        }
+
+        .timeline-achievements {
+            display: grid;
+            gap: 12px;
+        }
+
+        .timeline-achievement {
+            font-size: 16px;
+            line-height: 1.7;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .timeline-achievement::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--royal-blue);
+            font-weight: bold;
+        }
+
+        /* Interactive Game Section */
+        .game-section {
+            min-height: 100vh;
+            background: var(--royal-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .game-container {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .game-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(40px, 6vw, 80px);
+            margin-bottom: 40px;
+        }
+
+        .game-description {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 60px;
+            opacity: 0.9;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .game-card {
+            aspect-ratio: 1;
+            background: var(--cream);
+            border: 3px solid var(--cream);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(255, 254, 242, 0.3);
+        }
+
+        .game-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .game-card.matched {
+            background: rgba(255, 254, 242, 0.3);
+            border-color: var(--cream);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            font-family: 'Crimson Text', serif;
+            font-size: 18px;
+        }
+
+        .game-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-stat-value {
+            font-family: 'Italiana', serif;
+            font-size: 32px;
+        }
+
+        .reset-button {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--cream);
+            color: var(--cream);
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .reset-button:hover {
+            background: var(--cream);
+            color: var(--royal-blue);
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: var(--cream);
+            color: var(--sketch-black);
+            padding: 150px 40px;
+        }
+
+        .skills-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skills-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(50px, 8vw, 120px);
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-box {
+            padding: 50px 40px;
+            background: white;
+            position: relative;
+            transition: all 0.4s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--royal-blue);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .skill-box:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(74, 93, 63, 0.15);
+        }
+
+        .skill-category {
+            font-family: 'Italiana', serif;
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--royal-blue);
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-item {
+            padding: 10px 20px;
+            background: var(--off-white);
+            border: 2px solid transparent;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: 'Crimson Text', serif;
+        }
+
+        .skill-item:hover {
+            border-color: var(--royal-blue);
+            background: white;
+            transform: scale(1.05);
+        }
+
+        /* Growth Mindset Section */
+        .growth-section {
+            min-height: 100vh;
+            background: var(--royal-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .growth-content {
+            max-width: 1000px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .growth-main-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(60px, 10vw, 140px);
+            line-height: 1;
+            margin-bottom: 50px;
+        }
+
+        .growth-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 4vw, 48px);
+            font-style: italic;
+            line-height: 1.5;
+            margin-bottom: 80px;
+            opacity: 0.95;
+        }
+
+        .growth-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 60px;
+            margin-top: 100px;
+        }
+
+        .growth-metric {
+            text-align: center;
+        }
+
+        .growth-metric-number {
+            font-family: 'Italiana', serif;
+            font-size: clamp(50px, 6vw, 90px);
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .growth-metric-label {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            opacity: 0.8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--sketch-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 40px;
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-title {
+            font-family: 'Italiana', serif;
+            font-size: clamp(50px, 8vw, 120px);
+            margin-bottom: 50px;
+            line-height: 1.1;
+        }
+
+        .contact-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 3vw, 32px);
+            font-style: italic;
+            margin-bottom: 70px;
+            color: var(--sketch-gray);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 20px 50px;
+            background: var(--royal-blue);
+            color: var(--cream);
+            text-decoration: none;
+            font-family: 'Crimson Text', serif;
+            font-size: 18px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--cream);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .contact-link:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-link:hover {
+            color: var(--royal-blue);
+        }
+
+        .contact-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--royal-blue);
+            padding: 60px 40px;
+            text-align: center;
+            border-top: 2px solid rgba(255, 254, 242, 0.2);
+        }
+
+        .footer-text {
+            font-family: 'Crimson Text', serif;
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        .footer-signature {
+            font-family: 'Italiana', serif;
+            font-size: 28px;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .story-card:nth-child(even) {
+                margin-top: 0;
+            }
+
+            .timeline {
+                padding-left: 60px;
+            }
+
+            .timeline-dot {
+                left: -60px;
+            }
+
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 350px;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .contact-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Screen -->
+    <div class="opening-screen" id="openingScreen">
+        <div class="art-folio-title">
+            Vaishnavi Rathod
+        </div>
+        <div class="art-folio-subtitle">Product Builder • AI Enthusiast • Problem Solver</div>
+        <button class="enter-button" onclick="enterPortfolio()">
+            <span>Enter</span>
+        </button>
+    </div>
+
+    <!-- Sketch Background Elements -->
+    <div class="sketch-container">
+        <svg class="sketch-element sketch-circle" width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="60" stroke-dasharray="5,5"/>
+        </svg>
+        <svg class="sketch-element sketch-star" width="100" height="100" viewBox="0 0 100 100">
+            <path d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z"/>
+        </svg>
+        <svg class="sketch-element sketch-arrow" width="120" height="120" viewBox="0 0 120 120">
+            <path d="M20 60 L100 60 M80 40 L100 60 L80 80" stroke-dasharray="3,3"/>
+        </svg>
+        <svg class="sketch-element sketch-scribble" width="140" height="100" viewBox="0 0 140 100">
+            <path d="M20 50 Q40 20, 60 50 T100 50 T120 50" stroke-dasharray="2,2"/>
+        </svg>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Hero Chapter -->
+        <section class="chapter">
+            <div class="chapter-number">01</div>
+            <div>
+                <h1 class="chapter-title">
+                    Building<br>
+                    <span class="highlight">Products</span><br>
+                    That Matter
+                </h1>
+                <p class="chapter-subtitle">
+                    I turn complex problems into elegant solutions. From scaling operations by 1,400% to shipping AI tools that save hours of work, I build products that genuinely make a difference.
+                </p>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section class="story-section">
+            <div class="story-container">
+                <h2 class="story-intro">
+                    Every great product starts with a story. Here's mine.
+                </h2>
+
+                <div class="story-grid">
+                    <div class="story-card">
+                        <div class="crayon-doodle doodle-circle"></div>
+                        <div class="story-card-label">Chapter One</div>
+                        <h3 class="story-card-title">The Curious Mind</h3>
+                        <p class="story-card-text">
+                            Born in Kuwait, I grew up asking "why?" and "what if?" That curiosity led me to win Best Speaker at Harvard Model UN, organize tech events with 2,000+ attendees, and eventually discover my passion for building products at the intersection of technology and human needs.
+                        </p>
+                    </div>
+
+                    <div class="story-card">
+                        <svg class="crayon-doodle doodle-star" viewBox="0 0 80 80" fill="none" stroke="var(--royal-blue)" stroke-width="2">
+                            <path d="M40 10 L45 30 L65 30 L50 42 L55 62 L40 50 L25 62 L30 42 L15 30 L35 30 Z"/>
+                        </svg>
+                        <div class="story-card-label">Chapter Two</div>
+                        <h3 class="story-card-title">Finding My Superpower</h3>
+                        <p class="story-card-text">
+                            Through roles at KPMG, GIG, and Nicola Tech, I discovered my sweet spot: understanding what users need, translating that into requirements, and working with teams to build it. I love being at the intersection of users, data, and product—where real magic happens.
+                        </p>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="crayon-doodle doodle-circle"></div>
+                        <div class="story-card-label">Chapter Three</div>
+                        <h3 class="story-card-title">Building from Zero</h3>
+                        <p class="story-card-text">
+                            At Supy, I built an invoice automation system from scratch that processes 1,000+ invoices monthly with 95% accuracy. That's not just code—that's enabling a team to scale from 2 to 30 clients without burning out. This is what excites me: tangible, measurable impact.
+                        </p>
+                    </div>
+
+                    <div class="story-card">
+                        <svg class="crayon-doodle doodle-star" viewBox="0 0 80 80" fill="none" stroke="var(--royal-blue)" stroke-width="2">
+                            <path d="M40 10 L45 30 L65 30 L50 42 L55 62 L40 50 L25 62 L30 42 L15 30 L35 30 Z"/>
+                        </svg>
+                        <div class="story-card-label">Chapter Four</div>
+                        <h3 class="story-card-title">What Drives Me</h3>
+                        <p class="story-card-text">
+                            I'm obsessed with AI not because it's trendy, but because it can make work less tedious and more meaningful. I want to build products that users love, that solve real problems, and that push boundaries. This is just the beginning of my journey.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Timeline -->
+        <section class="timeline-section">
+            <h2 class="timeline-title">My Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">February 2025 – Present</div>
+                    <h3 class="timeline-company">Supy (Dubai)</h3>
+                    <div class="timeline-role">AI Operations Automation Specialist</div>
+                    <p class="timeline-impact">
+                        Built internal automation systems from 0→1 that enabled 1,400% operational scaling.
+                    </p>
+                    <div class="timeline-achievements">
+                        <div class="timeline-achievement">Built invoice automation system processing 1000+ invoices monthly with 95% accuracy, saving 3-4 days/week</div>
+                        <div class="timeline-achievement">Led 20+ user interviews and designed system architecture from scratch</div>
+                        <div class="timeline-achievement">Managed agile execution with bi-weekly sprints and daily stand-ups</div>
+                        <div class="timeline-achievement">Created Tableau dashboards tracking operational KPIs to guide prioritization</div>
+                        <div class="timeline-achievement">Currently leading 0→1 development of Cost Controller (customer-facing product)</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">November 2024 – January 2025</div>
+                    <h3 class="timeline-company">Weekday (Y Combinator W22)</h3>
+                    <div class="timeline-role">Key Account Manager</div>
+                    <p class="timeline-impact">
+                        Leveraged customer data analytics to optimize end-to-end customer journey.
+                    </p>
+                    <div class="timeline-achievements">
+                        <div class="timeline-achievement">Increased client retention by 15% through optimized customer journey touchpoints</div>
+                        <div class="timeline-achievement">Drove 10% account expansion through data-driven marketing solutions</div>
+                        <div class="timeline-achievement">Built automated dashboards delivering actionable insights for marketing teams</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">May 2024 – July 2024</div>
+                    <h3 class="timeline-company">Nicola Tech</h3>
+                    <div class="timeline-role">Business Intelligence Analyst</div>
+                    <p class="timeline-impact">
+                        Enhanced digital engagement and drove strategic growth initiatives.
+                    </p>
+                    <div class="timeline-achievements">
+                        <div class="timeline-achievement">Increased digital engagement by 40% through end-to-end website UX optimization</div>
+                        <div class="timeline-achievement">Compiled 500+ investor profiles and 100+ funding schemes through advanced data scraping</div>
+                        <div class="timeline-achievement">Secured strategic investor contributing ₹20 lakhs through CRM analytics</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">October 2023 – December 2023</div>
+                    <h3 class="timeline-company">GIG, Kuwait</h3>
+                    <div class="timeline-role">Data Analyst</div>
+                    <p class="timeline-impact">
+                        Automated workflows and enhanced operational efficiency through data-driven solutions.
+                    </p>
+                    <div class="timeline-achievements">
+                        <div class="timeline-achievement">Engineered Python automation reducing manual data entry by 25% for 1000+ daily records</div>
+                        <div class="timeline-achievement">Enhanced operational efficiency by 30% through workflow redesign and automation</div>
+                        <div class="timeline-achievement">Uncovered 4 customer segments through k-means clustering, informing 2 targeted campaigns</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">August 2023 – October 2023</div>
+                    <h3 class="timeline-company">KPMG Kuwait</h3>
+                    <div class="timeline-role">Advisory Analyst</div>
+                    <p class="timeline-impact">
+                        Leveraged machine learning for customer insights and strategic recommendations.
+                    </p>
+                    <div class="timeline-achievements">
+                        <div class="timeline-achievement">Analyzed 10,000+ customer records using ML, discovering 3 high-value consumer segments</div>
+                        <div class="timeline-achievement">Developed 5 interactive Power BI dashboards showcasing KPIs and customer insights</div>
+                        <div class="timeline-achievement">Translated complex data into strategic recommendations for growth initiatives</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Game -->
+        <section class="game-section">
+            <div class="game-container">
+                <h2 class="game-title">Test Your Memory</h2>
+                <p class="game-description">
+                    Match the skills that define my product approach. Can you find all the pairs?
+                </p>
+                <div class="game-board" id="gameBoard"></div>
+                <div class="game-stats">
+                    <div class="game-stat">
+                        <div class="game-stat-value" id="moves">0</div>
+                        <div>Moves</div>
+                    </div>
+                    <div class="game-stat">
+                        <div class="game-stat-value" id="matches">0</div>
+                        <div>Matches</div>
+                    </div>
+                </div>
+                <button class="reset-button" onclick="resetGame()">Reset Game</button>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills-section">
+            <div class="skills-container">
+                <h2 class="skills-title">My Toolkit</h2>
+                
+                <div class="skills-grid">
+                    <div class="skill-box">
+                        <h3 class="skill-category">Product Management</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">Product Roadmapping</span>
+                            <span class="skill-item">OKR Setting</span>
+                            <span class="skill-item">PRDs & User Stories</span>
+                            <span class="skill-item">Backlog Management</span>
+                            <span class="skill-item">Sprint Planning</span>
+                            <span class="skill-item">Stakeholder Management</span>
+                            <span class="skill-item">Feature Prioritization</span>
+                            <span class="skill-item">Go-to-Market</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <h3 class="skill-category">AI & Automation</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">OCR Implementation</span>
+                            <span class="skill-item">Machine Learning</span>
+                            <span class="skill-item">Natural Language Processing</span>
+                            <span class="skill-item">Workflow Automation</span>
+                            <span class="skill-item">n8n & Zapier</span>
+                            <span class="skill-item">Predictive Analytics</span>
+                            <span class="skill-item">AI Chatbots</span>
+                            <span class="skill-item">Agentic Workflows</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <h3 class="skill-category">User Research</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">User Discovery (20+ Interviews)</span>
+                            <span class="skill-item">Customer Meetings</span>
+                            <span class="skill-item">Feedback Gathering</span>
+                            <span class="skill-item">User Behavior Analysis</span>
+                            <span class="skill-item">Success Metrics</span>
+                            <span class="skill-item">UAT Testing</span>
+                            <span class="skill-item">Product Adoption Tracking</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <h3 class="skill-category">Agile & Engineering</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">Sprint Planning</span>
+                            <span class="skill-item">Daily Stand-ups</span>
+                            <span class="skill-item">Backlog Grooming</span>
+                            <span class="skill-item">Technical Feasibility</span>
+                            <span class="skill-item">Jira Workflows</span>
+                            <span class="skill-item">Story Estimation</span>
+                            <span class="skill-item">Release Planning</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <h3 class="skill-category">Data & Analytics</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">SQL</span>
+                            <span class="skill-item">Tableau</span>
+                            <span class="skill-item">Product Analytics</span>
+                            <span class="skill-item">KPI Development</span>
+                            <span class="skill-item">Funnel Analysis</span>
+                            <span class="skill-item">Cohort Analysis</span>
+                            <span class="skill-item">A/B Testing</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-box">
+                        <h3 class="skill-category">Domain Expertise</h3>
+                        <div class="skill-items">
+                            <span class="skill-item">Financial Automation</span>
+                            <span class="skill-item">Invoice Processing</span>
+                            <span class="skill-item">Expense Management</span>
+                            <span class="skill-item">Accounts Payable</span>
+                            <span class="skill-item">Accounting Integrations</span>
+                            <span class="skill-item">PMS Systems</span>
+                            <span class="skill-item">B2B SaaS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Growth Mindset -->
+        <section class="growth-section">
+            <!-- Decorative doodles -->
+            <svg style="position: absolute; top: 10%; left: 5%; opacity: 0.1;" width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" stroke="var(--cream)" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+            </svg>
+            <svg style="position: absolute; bottom: 15%; right: 8%; opacity: 0.1;" width="100" height="100" viewBox="0 0 100 100">
+                <path d="M50 10 L55 35 L80 35 L60 50 L68 75 L50 60 L32 75 L40 50 L20 35 L45 35 Z" stroke="var(--cream)" stroke-width="2" fill="none"/>
+            </svg>
+
+            <div class="growth-content">
+                <h2 class="growth-main-title">Always Learning,<br>Always Growing</h2>
+                <p class="growth-quote">
+                    "I'm not just building products—I'm building myself as a product leader. Every project is a chance to learn, every challenge an opportunity to grow."
+                </p>
+                
+                <div class="growth-metrics">
+                    <div class="growth-metric">
+                        <span class="growth-metric-number">1,400%</span>
+                        <span class="growth-metric-label">Growth Enabled</span>
+                    </div>
+                    <div class="growth-metric">
+                        <span class="growth-metric-number">20+</span>
+                        <span class="growth-metric-label">User Interviews</span>
+                    </div>
+                    <div class="growth-metric">
+                        <span class="growth-metric-number">95%</span>
+                        <span class="growth-metric-label">Accuracy Rate</span>
+                    </div>
+                    <div class="growth-metric">
+                        <span class="growth-metric-number">0→1</span>
+                        <span class="growth-metric-label">Builder</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <div class="contact-container">
+                <!-- Decorative doodles -->
+                <svg style="position: absolute; top: 10%; left: 5%; opacity: 0.15;" width="90" height="75" viewBox="0 0 90 75">
+                    <rect x="10" y="20" width="70" height="45" rx="3" stroke="var(--royal-blue)" stroke-width="2.5" fill="none"/>
+                    <path d="M10 20 L45 45 L80 20" stroke="var(--royal-blue)" stroke-width="2.5" fill="none"/>
+                </svg>
+                <svg style="position: absolute; bottom: 15%; right: 8%; opacity: 0.12;" width="100" height="100" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="35" stroke="var(--royal-blue)" stroke-width="2.5" fill="none"/>
+                    <path d="M35 45 Q40 35, 45 45" stroke="var(--royal-blue)" stroke-width="2" fill="none"/>
+                    <path d="M55 45 Q60 35, 65 45" stroke="var(--royal-blue)" stroke-width="2" fill="none"/>
+                    <path d="M35 60 Q50 70, 65 60" stroke="var(--royal-blue)" stroke-width="2.5" fill="none"/>
+                </svg>
+                
+                <h2 class="contact-title">Let's Build<br>Something<br>Amazing</h2>
+                <p class="contact-subtitle">
+                    I'm always excited to discuss new opportunities, collaborations, or just chat about product, AI, and automation.
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:vaishnaviyrathod069@gmail.com" class="contact-link">
+                        <span>Email Me</span>
+                    </a>
+                    <a href="https://linkedin.com/in/vaishnavirathod" class="contact-link" target="_blank">
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="tel:+919510625059" class="contact-link">
+                        <span>Call Me</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p class="footer-text">Crafted with care, curiosity, and lots of coffee ☕</p>
+            <p class="footer-signature">Vaishnavi Rathod</p>
+            <p class="footer-text" style="margin-top: 10px;">© 2025 • Always learning, always growing</p>
+        </div>
+    </div>
+
+    <script>
+        // Opening Screen
+        function enterPortfolio() {
+            document.getElementById('openingScreen').classList.add('hidden');
+        }
+
+        // Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const sketches = document.querySelectorAll('.sketch-element');
+            sketches.forEach((sketch, index) => {
+                const speed = (index + 1) * 0.02;
+                const x = (window.innerWidth - e.pageX * speed) / 10;
+                const y = (window.innerHeight - e.pageY * speed) / 10;
+                sketch.style.transform = `translateX(${x}px) translateY(${y}px) rotate(${x * 0.5}deg)`;
+            });
+        });
+
+        // Scroll Parallax
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const sketches = document.querySelectorAll('.sketch-element');
+            sketches.forEach((sketch, index) => {
+                const speed = (index + 1) * 0.5;
+                sketch.style.transform = `translateY(${scrolled * speed * 0.1}px) rotate(${scrolled * 0.05}deg)`;
+            });
+        });
+
+        // Memory Game
+        const skills = ['🎯', '🤖', '👥', '📊', '💡', '⚡', '🚀', '✨'];
+        let gameCards = [...skills, ...skills];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let moves = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createGameBoard() {
+            const gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            gameCards = shuffleArray([...skills, ...skills]);
+            
+            gameCards.forEach((skill, index) => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.dataset.index = index;
+                card.dataset.skill = skill;
+                card.addEventListener('click', flipCard);
+                gameBoard.appendChild(card);
+            });
+        }
+
+        function flipCard() {
+            if (flippedCards.length >= 2 || this.classList.contains('flipped') || this.classList.contains('matched')) {
+                return;
+            }
+
+            this.classList.add('flipped');
+            this.textContent = this.dataset.skill;
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.skill === card2.dataset.skill) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                document.getElementById('matches').textContent = matchedPairs;
+                flippedCards = [];
+
+                if (matchedPairs === skills.length) {
+                    setTimeout(() => {
+                        alert(`🎉 Amazing! You matched all skills in ${moves} moves!`);
+                    }, 500);
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.textContent = '';
+                    card2.textContent = '';
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        function resetGame() {
+            matchedPairs = 0;
+            moves = 0;
+            flippedCards = [];
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('matches').textContent = '0';
+            createGameBoard();
+        }
+
+        // Initialize game
+        createGameBoard();
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.story-card, .timeline-item, .skill-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s, transform 0.8s';
+            observer.observe(el);
+        });
+
+        // 3D hover effect on story cards
+        document.querySelectorAll('.story-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 30;
+                const rotateY = (centerX - x) / 30;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = card.classList.contains('even') ? 'rotate(2deg)' : 'rotate(-2deg)';
+            });
+        });
+    </script>
+</body>
+</html>
